@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Packages" description="Shared packages maintained by the Tabletop Developer Consortium">
+  <div class="packages-page">
+    <header class="page-header">
+      <h1>Packages</h1>
+      <p>Shared packages maintained by the consortium</p>
+    </header>
+
+    <div class="coming-soon">
+      <h2>Coming Soon</h2>
+      <p>
+        This section will list shared packages that consortium members can depend on in their tools.
+        Expect foundational libraries for data validation, common game data schemas, and utility
+        functions that reduce duplicated effort across projects.
+      </p>
+      <div class="first-package">
+        <h3>First Shared Resource</h3>
+        <p>
+          <a href="https://github.com/tabletop-developer-consortium/40kdc-data" target="_blank" rel="noopener noreferrer">
+            40kdc-data
+          </a>
+          — Community-owned structured game data and schemas. This will be the foundational data layer
+          that other tools in the ecosystem can build on.
+        </p>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .packages-page {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 3rem 1rem;
+  }
+
+  .page-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .page-header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .page-header p {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+  }
+
+  .coming-soon {
+    max-width: 700px;
+    margin: 0 auto;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2.5rem;
+  }
+
+  .coming-soon h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--accent-gold);
+  }
+
+  .coming-soon p {
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  .first-package {
+    border-top: 1px solid var(--border);
+    padding-top: 1.5rem;
+  }
+
+  .first-package h3 {
+    font-size: 1.15rem;
+    margin-bottom: 0.5rem;
+  }
+</style>

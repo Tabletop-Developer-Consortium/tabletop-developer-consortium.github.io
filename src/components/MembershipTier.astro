@@ -1,0 +1,63 @@
+---
+interface Props {
+  name: string;
+  description: string;
+  features: string[];
+}
+
+const { name, description, features } = Astro.props;
+---
+
+<div class="tier-card">
+  <h3 class="tier-name">{name}</h3>
+  <p class="tier-description">{description}</p>
+  <ul class="tier-features">
+    {features.map((feature) => (
+      <li>{feature}</li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .tier-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .tier-name {
+    font-size: 1.35rem;
+    color: var(--accent-gold);
+  }
+
+  .tier-description {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .tier-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .tier-features li {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    padding-left: 1.25rem;
+    position: relative;
+  }
+
+  .tier-features li::before {
+    content: '\2713';
+    position: absolute;
+    left: 0;
+    color: var(--accent-gold);
+  }
+</style>

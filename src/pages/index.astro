@@ -1,0 +1,176 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import ShowcaseGrid from '../components/ShowcaseGrid.astro';
+import { getCollection } from 'astro:content';
+
+const allTools = await getCollection('showcase');
+
+// Fisher-Yates shuffle for featured tools
+const shuffled = [...allTools];
+for (let i = shuffled.length - 1; i > 0; i--) {
+  const j = Math.floor(Math.random() * (i + 1));
+  [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+}
+const featured = shuffled.slice(0, 3);
+---
+
+<BaseLayout title="Home">
+  <Hero />
+
+  <section class="what-we-do">
+    <h2>What We Do</h2>
+    <div class="features">
+      <div class="feature">
+        <h3>Showcase</h3>
+        <p>A curated directory of community-built tools for list building, probability analysis, tournament management, and more.</p>
+      </div>
+      <div class="feature">
+        <h3>Standards</h3>
+        <p>A shared quality bar and IP guidelines so every project in the ecosystem ships with confidence.</p>
+      </div>
+      <div class="feature">
+        <h3>Data</h3>
+        <p>Community-owned schemas and an enrichment layer — structured game data that any tool can build on.</p>
+      </div>
+    </div>
+  </section>
+
+  {featured.length > 0 && (
+    <section class="featured-tools">
+      <h2>Featured Tools</h2>
+      <ShowcaseGrid tools={featured} />
+      <div class="see-all">
+        <a href="/showcase">View all tools</a>
+      </div>
+    </section>
+  )}
+
+  <section class="cta-section">
+    <h2>Join the Community</h2>
+    <p>Whether you're building a list builder, a stats engine, or something entirely new — there's a place for you here.</p>
+    <div class="cta-buttons">
+      <a href="#" class="btn btn-primary">Join Discord</a>
+      <a href="/get-involved" class="btn btn-secondary">Get Involved</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .what-we-do {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 4rem 1rem;
+    text-align: center;
+  }
+
+  .what-we-do h2 {
+    font-size: 2rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+  }
+
+  .feature {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+    text-align: left;
+  }
+
+  .feature h3 {
+    color: var(--accent-gold);
+    font-size: 1.2rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .feature p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .featured-tools {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 2rem 1rem 4rem;
+  }
+
+  .featured-tools h2 {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    text-align: center;
+  }
+
+  .see-all {
+    text-align: center;
+    margin-top: 2rem;
+  }
+
+  .see-all a {
+    font-size: 0.95rem;
+    color: var(--accent-gold);
+  }
+
+  .cta-section {
+    text-align: center;
+    padding: 4rem 1rem;
+    border-top: 1px solid var(--border);
+    max-width: var(--max-width);
+    margin: 0 auto;
+  }
+
+  .cta-section h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .cta-section p {
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 0.75rem 1.75rem;
+    border-radius: var(--radius);
+    font-weight: 600;
+    font-size: 1rem;
+    transition: background-color 0.2s, color 0.2s;
+  }
+
+  .btn-primary {
+    background-color: var(--accent-gold);
+    color: var(--bg-primary);
+  }
+
+  .btn-primary:hover {
+    background-color: var(--accent-gold-hover);
+    color: var(--bg-primary);
+  }
+
+  .btn-secondary {
+    border: 1px solid var(--accent-gold);
+    color: var(--accent-gold);
+  }
+
+  .btn-secondary:hover {
+    background-color: var(--accent-gold);
+    color: var(--bg-primary);
+  }
+</style>

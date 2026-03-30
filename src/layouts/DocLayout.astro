@@ -1,0 +1,165 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+interface Props {
+  title: string;
+  lastUpdated?: Date;
+}
+
+const { title, lastUpdated } = Astro.props;
+
+const governanceDocs = (await getCollection('governance')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+---
+
+<BaseLayout title={title}>
+  <div class="doc-layout">
+    <aside class="sidebar">
+      <h3>Governance</h3>
+      <nav>
+        <ul>
+          {governanceDocs.map((doc) => (
+            <li>
+              <a
+                href={`/governance/${doc.id}`}
+                class:list={[{ active: doc.data.title === title }]}
+              >
+                {doc.data.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </aside>
+    <article class="doc-content">
+      <h1>{title}</h1>
+      {lastUpdated && (
+        <p class="last-updated">
+          Last updated: <time datetime={lastUpdated.toISOString()}>
+            {lastUpdated.toLocaleDateString('en-US', {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+            })}
+          </time>
+        </p>
+      )}
+      <slot />
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .doc-layout {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 2rem 1rem;
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 3rem;
+  }
+
+  .sidebar {
+    position: sticky;
+    top: 80px;
+    align-self: start;
+  }
+
+  .sidebar h3 {
+    color: var(--accent-gold);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+  }
+
+  .sidebar ul {
+    list-style: none;
+  }
+
+  .sidebar li {
+    margin-bottom: 0.25rem;
+  }
+
+  .sidebar a {
+    display: block;
+    padding: 0.4rem 0.75rem;
+    border-radius: var(--radius);
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    transition: background-color 0.2s, color 0.2s;
+  }
+
+  .sidebar a:hover,
+  .sidebar a.active {
+    background-color: var(--bg-card);
+    color: var(--accent-gold);
+  }
+
+  .doc-content {
+    max-width: 720px;
+  }
+
+  .doc-content h1 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .last-updated {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    margin-bottom: 2rem;
+  }
+
+  .doc-content :global(h2) {
+    font-size: 1.5rem;
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+    color: var(--text-primary);
+  }
+
+  .doc-content :global(h3) {
+    font-size: 1.2rem;
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+  }
+
+  .doc-content :global(p) {
+    margin-bottom: 1rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
+  .doc-content :global(ul),
+  .doc-content :global(ol) {
+    margin-bottom: 1rem;
+    padding-left: 1.5rem;
+    list-style-position: outside;
+  }
+
+  .doc-content :global(li) {
+    margin-bottom: 0.4rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  .doc-content :global(strong) {
+    color: var(--text-primary);
+  }
+
+  @media (max-width: 768px) {
+    .doc-layout {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .sidebar {
+      position: static;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+    }
+  }
+</style>

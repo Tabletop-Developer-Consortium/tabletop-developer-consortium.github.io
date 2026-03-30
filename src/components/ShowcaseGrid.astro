@@ -1,0 +1,55 @@
+---
+import ShowcaseCard from './ShowcaseCard.astro';
+
+interface Props {
+  tools: {
+    data: {
+      name: string;
+      description: string;
+      author: string;
+      repo: string;
+      website?: string;
+      tags: string[];
+      status: 'active' | 'beta' | 'experimental' | 'archived';
+      logo?: string;
+    };
+  }[];
+}
+
+const { tools } = Astro.props;
+---
+
+<div class="grid">
+  {tools.map((tool) => (
+    <ShowcaseCard
+      name={tool.data.name}
+      description={tool.data.description}
+      author={tool.data.author}
+      repo={tool.data.repo}
+      website={tool.data.website || undefined}
+      tags={tool.data.tags}
+      status={tool.data.status}
+      logo={tool.data.logo || undefined}
+    />
+  ))}
+</div>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>
