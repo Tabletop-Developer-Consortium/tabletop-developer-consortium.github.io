@@ -3,7 +3,7 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const showcase = defineCollection({
-  loader: glob({ pattern: '**/*.yaml', base: './src/data/showcase' }),
+  loader: glob({ pattern: '**/[!_]*.yaml', base: './src/data/showcase' }),
   schema: z.object({
     name: z.string(),
     description: z.string().max(280),
