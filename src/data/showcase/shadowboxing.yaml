@@ -1,0 +1,11 @@
+name: "Shadowboxing"
+description: "Deployment planning tool for Warhammer 40K. Visualizes terrain layouts, supports Leviathan deployment patterns, and provides ray-casting visibility analysis for unit positioning."
+author: "Will Mitchell"
+repo: "https://github.com/wn-mitch/deploy-helper"
+website: "https://shadowboxing.xyz"
+tags:
+  - "deployment-planning"
+  - "terrain-visualization"
+  - "visibility-analysis"
+status: "beta"
+logo: ""

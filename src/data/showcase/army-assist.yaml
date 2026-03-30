@@ -1,0 +1,11 @@
+name: "Army Assist"
+description: "Army composition viewer and tactical aid. Displays datasheets, stratagems, enhancements, and army rules with filtering, printing, and URL-based list sharing."
+author: "Will Mitchell"
+repo: "https://github.com/ChangedNameTo/army-assist"
+website: "https://armyassist.xyz"
+tags:
+  - "army-viewer"
+  - "datasheet-reference"
+  - "list-sharing"
+status: "active"
+logo: ""
