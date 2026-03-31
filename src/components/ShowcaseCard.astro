@@ -5,7 +5,7 @@ interface Props {
   name: string;
   description: string;
   author: string;
-  repo: string;
+  repo?: string;
   website?: string;
   tags: string[];
   status: 'active' | 'beta' | 'experimental' | 'archived';
@@ -39,9 +39,11 @@ const statusColors: Record<string, string> = {
     {tags.map((tag) => <TagBadge tag={tag} />)}
   </div>
   <div class="card-actions">
-    <a href={repo} target="_blank" rel="noopener noreferrer" class="repo-link">
-      View Repository
-    </a>
+    {repo && (
+      <a href={repo} target="_blank" rel="noopener noreferrer" class="repo-link">
+        View Repository
+      </a>
+    )}
     {website && (
       <a href={website} target="_blank" rel="noopener noreferrer" class="website-link">
         Website

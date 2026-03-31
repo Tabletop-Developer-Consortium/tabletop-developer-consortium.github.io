@@ -8,7 +8,7 @@ const showcase = defineCollection({
     name: z.string(),
     description: z.string().max(280),
     author: z.string(),
-    repo: z.string().url(),
+    repo: z.string().url().or(z.literal('')).optional(),
     website: z.string().url().or(z.literal('')).optional(),
     tags: z.array(z.string()).min(1).max(5),
     status: z.enum(['active', 'beta', 'experimental', 'archived']),

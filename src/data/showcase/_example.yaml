@@ -3,7 +3,7 @@
 name: "Example Tool"
 description: "A brief description of what your tool does (max 280 characters)."
 author: "Your Name"
-repo: "https://github.com/your-org/your-repo"
+repo: "https://github.com/your-org/your-repo"  # optional — omit if private
 website: ""
 tags:
   - "example"
