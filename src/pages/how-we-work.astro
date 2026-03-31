@@ -1,0 +1,309 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import RoleCard from '../components/RoleCard.astro';
+import DecisionCard from '../components/DecisionCard.astro';
+
+const roles = [
+  {
+    name: 'Public',
+    description: 'Anyone in the community. No sign-up required.',
+    responsibilities: [
+      'Browse the showcase and use shared tools',
+      'Read governance documents',
+      'Provide feedback through open channels',
+    ],
+  },
+  {
+    name: 'Member',
+    description: 'Verified developers who actively contribute to the ecosystem.',
+    responsibilities: [
+      'Submit tools to the showcase',
+      'Contribute to shared data and schemas',
+      'Participate in governance discussions',
+      'Propose charter amendments',
+    ],
+  },
+  {
+    name: 'Council',
+    size: '3\u20137 people',
+    description: 'Stewards who maintain standards and make formal decisions on behalf of the consortium.',
+    responsibilities: [
+      'Approve showcase submissions',
+      'Enforce IP and quality standards',
+      'Maintain governance documents',
+      'Vote on routine and structural changes',
+    ],
+  },
+];
+
+const decisions = [
+  {
+    title: 'Routine Decisions',
+    threshold: 'Simple majority',
+    examples: [
+      'Showcase approvals',
+      'Minor documentation updates',
+      'Day-to-day operational choices',
+    ],
+  },
+  {
+    title: 'Structural Changes',
+    threshold: 'Supermajority (2/3+)',
+    examples: [
+      'Charter amendments',
+      'New membership tiers',
+      'Policy changes',
+    ],
+  },
+];
+---
+
+<BaseLayout title="How We Work" description="How the Tabletop Developer Consortium is organized">
+  <div class="how-we-work-page">
+    <header class="page-header">
+      <h1>How We Work</h1>
+      <p>The structure behind the consortium</p>
+    </header>
+
+    <section class="roles-section">
+      <h2>Roles</h2>
+      <div class="roles-grid">
+        {roles.map((role) => (
+          <RoleCard
+            name={role.name}
+            description={role.description}
+            size={role.size}
+            responsibilities={role.responsibilities}
+          />
+        ))}
+      </div>
+      <p class="charter-link">
+        Full details in the <a href="/governance/founding-charter">Founding Charter</a>.
+      </p>
+    </section>
+
+    <section class="decisions-section">
+      <h2>Decision-Making</h2>
+      <p class="section-intro">
+        Day-to-day decisions happen on Discord through open discussion.
+        When a formal decision is needed, the Council votes.
+      </p>
+      <div class="decisions-grid">
+        {decisions.map((d) => (
+          <DecisionCard
+            title={d.title}
+            threshold={d.threshold}
+            examples={d.examples}
+          />
+        ))}
+      </div>
+      <p class="transparency-note">All votes and their outcomes are recorded publicly.</p>
+    </section>
+
+    <section class="amendment-section">
+      <h2>Amendment Process</h2>
+      <p class="section-intro">Any member may propose a charter amendment.</p>
+      <ol class="steps">
+        <li>
+          <span class="step-number">1</span>
+          <div>
+            <strong>Propose</strong>
+            <p>Post the proposed change on Discord with a clear rationale.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-number">2</span>
+          <div>
+            <strong>Discuss</strong>
+            <p>A minimum 7-day discussion period for members to weigh in.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-number">3</span>
+          <div>
+            <strong>Vote</strong>
+            <p>The Council holds a supermajority vote.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-number">4</span>
+          <div>
+            <strong>Update</strong>
+            <p>If approved, the charter is updated and the change is documented.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="join-section">
+      <h2>Get Involved</h2>
+      <p>Want to participate? Start on Discord.</p>
+      <a href="#" class="btn btn-secondary">Join Discord</a>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .how-we-work-page {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 3rem 1rem;
+  }
+
+  .page-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .page-header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .page-header p {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+  }
+
+  /* Roles */
+  .roles-section {
+    margin-bottom: 4rem;
+  }
+
+  .roles-section h2 {
+    font-size: 1.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .roles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .charter-link {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-top: 1rem;
+  }
+
+  .charter-link a {
+    color: var(--accent-gold);
+  }
+
+  /* Decision-Making */
+  .decisions-section {
+    margin-bottom: 4rem;
+  }
+
+  .decisions-section h2 {
+    font-size: 1.75rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-intro {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+  }
+
+  .decisions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .transparency-note {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-top: 1rem;
+  }
+
+  /* Amendment Process */
+  .amendment-section {
+    max-width: 700px;
+    margin-bottom: 4rem;
+  }
+
+  .amendment-section h2 {
+    font-size: 1.75rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .steps {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .steps li {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .step-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: var(--accent-gold);
+    color: var(--bg-primary);
+    font-weight: 700;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+  }
+
+  .steps strong {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: var(--text-primary);
+  }
+
+  .steps p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  /* Join */
+  .join-section {
+    border-top: 1px solid var(--border);
+    padding-top: 3rem;
+    text-align: center;
+  }
+
+  .join-section h2 {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .join-section p {
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 0.75rem 1.75rem;
+    border-radius: var(--radius);
+    font-weight: 600;
+    font-size: 1rem;
+    transition: background-color 0.2s, color 0.2s;
+  }
+
+  .btn-secondary {
+    border: 1px solid var(--accent-gold);
+    color: var(--accent-gold);
+  }
+
+  .btn-secondary:hover {
+    background-color: var(--accent-gold);
+    color: var(--bg-primary);
+  }
+</style>

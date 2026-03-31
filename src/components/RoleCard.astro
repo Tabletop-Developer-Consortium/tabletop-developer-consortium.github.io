@@ -1,0 +1,91 @@
+---
+interface Props {
+  name: string;
+  description: string;
+  size?: string;
+  responsibilities: string[];
+}
+
+const { name, description, size, responsibilities } = Astro.props;
+---
+
+<div class="role-card">
+  <div class="role-header">
+    <h3 class="role-name">{name}</h3>
+    {size && <span class="role-size">{size}</span>}
+  </div>
+  <p class="role-description">{description}</p>
+  <div class="role-responsibilities">
+    <span class="responsibilities-label">Responsibilities</span>
+    <ul>
+      {responsibilities.map((r) => (
+        <li>{r}</li>
+      ))}
+    </ul>
+  </div>
+</div>
+
+<style>
+  .role-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .role-header {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+
+  .role-name {
+    font-size: 1.35rem;
+    color: var(--accent-gold);
+  }
+
+  .role-size {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+  }
+
+  .role-description {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .responsibilities-label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+  }
+
+  .role-responsibilities ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .role-responsibilities li {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    padding-left: 1.25rem;
+    position: relative;
+  }
+
+  .role-responsibilities li::before {
+    content: '\2013';
+    position: absolute;
+    left: 0;
+    color: var(--text-secondary);
+  }
+</style>

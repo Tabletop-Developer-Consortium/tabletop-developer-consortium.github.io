@@ -1,0 +1,64 @@
+---
+interface Props {
+  title: string;
+  threshold: string;
+  examples: string[];
+}
+
+const { title, threshold, examples } = Astro.props;
+---
+
+<div class="decision-card">
+  <h3 class="decision-title">{title}</h3>
+  <span class="decision-threshold">{threshold}</span>
+  <ul class="decision-examples">
+    {examples.map((example) => (
+      <li>{example}</li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .decision-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent-gold);
+    border-radius: var(--radius);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .decision-title {
+    font-size: 1.2rem;
+    color: var(--text-primary);
+  }
+
+  .decision-threshold {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--accent-gold);
+  }
+
+  .decision-examples {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .decision-examples li {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    padding-left: 1.25rem;
+    position: relative;
+  }
+
+  .decision-examples li::before {
+    content: '\2013';
+    position: absolute;
+    left: 0;
+    color: var(--text-secondary);
+  }
+</style>
